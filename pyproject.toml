@@ -1,0 +1,47 @@
+# Modified from HELM for the standalone task-runtime distribution.
+[build-system]
+requires = ["setuptools>=80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "helm"
+version = "0.1.0"
+description = "Heterogeneous Execution for Large Models"
+requires-python = ">=3.10"
+dependencies = [
+    "torch==2.10.0",
+    "torchvision==0.25.0",
+    "psutil",
+    "numpy",
+    "packaging",
+    "transformers==4.57.6",
+    "accelerate>=1.13.0",
+    "setuptools>=80.9.0",
+    "safetensors",
+    "ninja",
+]
+
+[project.scripts]
+helm = "helm.cli:main"
+
+[tool.uv]
+package = true
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128" }]
+torchvision = [{ index = "pytorch-cu128" }]
+
+[tool.setuptools]
+py-modules = ["common"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["helm*"]
+
+[tool.setuptools.package-data]
+"helm.kernels" = ["*.cpp"]
